@@ -352,7 +352,9 @@ for(const b of document.querySelectorAll('.langsw button'))b.addEventListener('c
 const target=new Date(2027,0,1,0,0,0);let cdT=null;
 function tick(){const ms=target-new Date();
   if(ms<=0){$('cd').innerHTML=`<p class="cdDone">${T[L].cdDone}</p>`;clearInterval(cdT);return}
-  const s=Math.floor(ms/1000);$('cdD').textContent=Math.floor(s/86400);$('cdH').textContent=Math.floor(s%86400/3600);$('cdM').textContent=Math.floor(s%3600/60);$('cdS').textContent=s%60}
+  const s=Math.floor(ms/1000);[['cdD',Math.floor(s/86400),0],['cdH',Math.floor(s%86400/3600),1],['cdM',Math.floor(s%3600/60),2],['cdS',s%60,3]].forEach(([id,n,k])=>{$(id).textContent=n;$(id).nextElementSibling.textContent=plural(n,k)})}
+const PLW={ru:[['день','дня','дней'],['час','часа','часов'],['минута','минуты','минут'],['секунда','секунды','секунд']],cs:[['den','dny','dní'],['hodina','hodiny','hodin'],['minuta','minuty','minut'],['sekunda','sekundy','sekund']]};
+function plural(n,k){const f=PLW[L]?PLW[L][k]:PLW.ru[k];if(L==='cs')return f[n===1?0:n>=2&&n<=4?1:2];const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<12||b>14)?1:2]}
 cdT=setInterval(tick,1000);
 
 function paintTicks(){
