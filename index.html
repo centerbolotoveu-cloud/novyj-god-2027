@@ -226,7 +226,6 @@ footer{background:var(--bg);color:var(--mute);font-size:14px}
     <div class="asks">
       <div class="ask"><h3 data-t="ask1H"></h3><p data-t="ask1"></p></div>
       <div class="ask"><h3 data-t="ask2H"></h3><p data-t="ask2"></p></div>
-      <div class="ask"><h3 data-t="ask3H"></h3><p data-t="ask3"></p></div>
     </div>
   </div>
 </section>
@@ -295,7 +294,7 @@ cs:{kick:'31. prosince 2026 → 1. ledna 2027',h1:'Náš Silvestr 2026',
 };
 
 const PROGRAM=[
- ['18:00',{ru:'Собираемся',cs:'Scházíme se'},{ru:'Встречаемся, фото у ёлки.',cs:'Vítáme se, fotka u stromečku.'},1],
+ ['18:00',{ru:'Собираемся',cs:'Scházíme se'},{ru:'',cs:''},1],
  ['~19:00',{ru:'Кушаем',cs:'Jíme'},{ru:'Всё на стол сразу, едим весь вечер.',cs:'Všechno na stůl najednou, jíme celý večer.'}],
  [{ru:'потом',cs:'pak'},{ru:'Конкурсы и игры',cs:'Soutěže a hry'},{ru:'Что именно — сюрприз.',cs:'Co přesně — to je překvapení.'}],
  ['~21:30',{ru:'Выходим на улицу',cs:'Jdeme ven'},{ru:'Где-то в 21:30–22:00. Можно продолжить игры, а можно просто гулять.',cs:'Někdy mezi 21:30 a 22:00. Můžeme pokračovat ve hrách, nebo se jen procházet.'}],
@@ -341,7 +340,7 @@ function render(){
   document.documentElement.lang=L;
   for(const b of document.querySelectorAll('.langsw button'))b.setAttribute('aria-pressed',b.dataset.l===L);
   for(const el of document.querySelectorAll('[data-t]'))el.innerHTML=D[el.dataset.t];
-  $('prog').innerHTML=PROGRAM.map(([tm,h,p,b])=>`<div class="step${b?' big':''}"><time>${typeof tm==='string'?tm:t(tm)}</time><div><h3>${t(h)}</h3><p>${t(p)}</p></div></div>`).join('');
+  $('prog').innerHTML=PROGRAM.map(([tm,h,p,b])=>`<div class="step${b?' big':''}"><time>${typeof tm==='string'?tm:t(tm)}</time><div><h3>${t(h)}</h3>${t(p)?`<p>${t(p)}</p>`:''}</div></div>`).join('');
   const count=k=>MENU.filter(m=>m[3]===k).length;
   $('cooks').innerHTML=Object.entries(COOKS).map(([k,c])=>`<div class="cook${c.guest?' guest':''}"><h3>${t(c.name)}</h3><p>${t(c.role)}</p><div class="n">${count(k)}<small>${D.dish(count(k))}</small></div></div>`).join('');
   $('menuList').innerHTML=Object.keys(CAT).map(c=>`<p class="cat">${t(CAT[c])}</p><div class="rows">${MENU.filter(m=>m[1]===c).map(m=>`<div class="row" data-id="${m[0]}"><button class="tick" aria-pressed="false" aria-label="${D.tickDone}: ${t(m[2])}">${CHECK}</button><div><div class="t">${t(m[2])}</div><div class="w">${t(m[4])}</div></div><span class="who">${t(COOKS[m[3]].name)}</span></div>`).join('')}</div>`).join('');
